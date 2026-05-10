@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courageous David Hidden Object | Privacy Summary</title>
+    <meta name="description" content="Privacy summary for Courageous David Hidden Object: how the game treats your information on Apple devices, aligned with the App Store privacy label.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            padding: 28px 18px 48px;
+            color: #dce8e4;
+            background:
+                radial-gradient(ellipse 100% 70% at 50% 0%, rgba(46, 139, 122, 0.28) 0%, transparent 55%),
+                linear-gradient(175deg, #061018 0%, #0a1c24 40%, #07141a 100%);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 90% 60%, rgba(232, 184, 109, 0.05) 0%, transparent 42%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .shell {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        nav {
+            margin-bottom: 22px;
+        }
+
+        nav a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #7dd3c0;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: rgba(14, 52, 56, 0.5);
+            border: 1px solid rgba(125, 211, 192, 0.15);
+            font-size: 0.92rem;
+        }
+
+        nav a:hover {
+            background: rgba(14, 52, 56, 0.75);
+            color: #a8e6d9;
+        }
+
+        header {
+            text-align: center;
+            padding-bottom: 28px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid rgba(232, 184, 109, 0.18);
+        }
+
+        header h1 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            background: linear-gradient(135deg, #f0d78c 0%, #e8b86d 45%, #c9a227 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        header .sub {
+            color: #7dd3c0;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        header .date {
+            margin-top: 14px;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            color: #b8cfc9;
+            border: 1px solid rgba(125, 211, 192, 0.2);
+            background: rgba(6, 24, 28, 0.6);
+        }
+
+        .snapshot {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+
+        @media (min-width: 560px) {
+            .snapshot {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .snapshot-card {
+            padding: 22px 20px;
+            border-radius: 16px;
+            background: rgba(10, 36, 42, 0.75);
+            border: 1px solid rgba(232, 184, 109, 0.15);
+        }
+
+        .snapshot-card h2 {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #5a9d8f;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .snapshot-card p {
+            color: #c5ddd7;
+            line-height: 1.65;
+            font-size: 0.96rem;
+        }
+
+        .banner {
+            padding: 20px 22px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+            background: linear-gradient(135deg, rgba(14, 99, 90, 0.35) 0%, rgba(6, 40, 44, 0.85) 100%);
+            border: 1px solid rgba(125, 211, 192, 0.2);
+        }
+
+        .banner strong {
+            display: block;
+            color: #a8e6d9;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .banner p {
+            color: #b8cfc9;
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+
+        dl.faq {
+            margin: 0;
+        }
+
+        dl.faq dt {
+            font-family: 'Cinzel', Georgia, serif;
+            color: #e8b86d;
+            font-size: 1.05rem;
+            margin-top: 26px;
+            margin-bottom: 10px;
+        }
+
+        dl.faq dt:first-child {
+            margin-top: 0;
+        }
+
+        dl.faq dd {
+            color: #b8cfc9;
+            line-height: 1.7;
+            font-size: 0.97rem;
+            padding-left: 0;
+        }
+
+        dl.faq dd + dd {
+            margin-top: 10px;
+        }
+
+        .muted {
+            color: #7a9e96;
+            font-size: 0.92rem;
+        }
+
+        .store-row {
+            text-align: center;
+            margin-top: 36px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(125, 211, 192, 0.12);
+        }
+
+        .store-row p {
+            color: #6a9990;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .store-row a.button {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 14px;
+            font-weight: 700;
+            color: #0a1c18;
+            text-decoration: none;
+            background: linear-gradient(135deg, #e8b86d 0%, #c9a227 100%);
+            box-shadow: 0 10px 28px rgba(232, 184, 109, 0.22);
+            transition: transform 0.2s;
+        }
+
+        .store-row a.button:hover {
+            transform: translateY(-2px);
+            color: #0a1c18;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 0.82rem;
+            color: #4a7268;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shell">
+        <nav>
+            <a href="index.html">&larr; Game overview</a>
+        </nav>
+
+        <header>
+            <h1>Privacy Summary</h1>
+            <p class="sub">Courageous David Hidden Object</p>
+            <span class="date">Last updated: May 10, 2026</span>
+        </header>
+
+        <div class="snapshot">
+            <div class="snapshot-card">
+                <h2>App Store label</h2>
+                <p>The developer has indicated in App Store Connect that this app does not collect data from users for tracking or analytics purposes as described in Apple’s privacy questionnaire.</p>
+            </div>
+            <div class="snapshot-card">
+                <h2>Advertising notice</h2>
+                <p>The game is listed on the App Store with “Contains Advertising.” Advertisements may be delivered through Apple’s frameworks or partners subject to your device settings and iOS privacy controls.</p>
+            </div>
+        </div>
+
+        <div class="banner">
+            <strong>Your progress stays on your device</strong>
+            <p>Gameplay progress, preferences, and similar data created while you play typically remain stored locally on your iPhone or iPad unless you use a feature that explicitly syncs through Apple (for example, Game Center leaderboards, where Apple’s terms apply).</p>
+        </div>
+
+        <dl class="faq">
+            <dt>What information does this page cover?</dt>
+            <dd>This summary describes the privacy posture of Courageous David Hidden Object as presented on the App Store and how Apple-managed features behave on your device. It is not a substitute for Apple’s own privacy documentation or for settings inside iOS.</dd>
+
+            <dt>Children and family play</dt>
+            <dd>The game is rated 4+. Parents and guardians should use Screen Time and Apple ID Family Sharing controls to manage purchases, downloads, and privacy options for younger players.</dd>
+
+            <dt>Changes to how privacy is presented</dt>
+            <dd>If the App Store listing or in-app behavior changes in a material way, this summary may be revised and the “Last updated” date above will change. The authoritative commercial listing remains the App Store product page for Courageous David Hidden Object.</dd>
+
+            <dt>Questions about this summary</dt>
+            <dd class="muted">For product support and privacy inquiries related to the app, use the “Report a Problem” or developer contact options available on the App Store listing for this title.</dd>
+        </dl>
+
+        <div class="store-row">
+            <p>Open the official App Store page for the latest description, screenshots, version notes, and privacy details supplied by the publisher.</p>
+            <a class="button" href="https://apps.apple.com/us/app/courageous-david-hidden-object/id1040075260?uo=4" target="_blank" rel="noopener noreferrer">App Store listing</a>
+        </div>
+
+        <footer>
+            Courageous David Hidden Object &mdash; puzzle adventure for iPhone and iPad.
+        </footer>
+    </div>
+</body>
+
+</html>

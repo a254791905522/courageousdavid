@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courageous David Hidden Object | Hidden Object Adventure</title>
+    <meta name="description" content="Courageous David Hidden Object — explore detailed scenes, beat the timer, find cleverly hidden objects, earn stars, and guide David on his journey home. Free on the App Store for iPhone and iPad.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 18px;
+            overflow-x: hidden;
+            color: #dce8e4;
+            background:
+                radial-gradient(ellipse 120% 80% at 50% -20%, rgba(46, 139, 122, 0.35) 0%, transparent 50%),
+                linear-gradient(175deg, #061018 0%, #0a1c24 35%, #07141a 70%, #040a10 100%);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 40%, rgba(232, 184, 109, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(72, 187, 160, 0.07) 0%, transparent 40%),
+                radial-gradient(circle at 60% 85%, rgba(14, 99, 90, 0.12) 0%, transparent 45%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            opacity: 0.35;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23e8b86d' stroke-opacity='0.06'%3E%3Cpath d='M0 40h80M40 0v80'/%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            width: 100%;
+            background: linear-gradient(165deg, rgba(10, 32, 38, 0.94) 0%, rgba(6, 20, 26, 0.96) 100%);
+            border: 1px solid rgba(232, 184, 109, 0.22);
+            border-radius: 24px;
+            box-shadow:
+                0 28px 80px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            padding: 48px 40px 40px;
+            text-align: center;
+        }
+
+        .crest {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 28px;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 52px;
+            background: linear-gradient(145deg, #0e3d38 0%, #134e4a 45%, #1a6b63 100%);
+            border: 2px solid rgba(232, 184, 109, 0.45);
+            box-shadow:
+                0 16px 40px rgba(14, 99, 90, 0.35),
+                inset 0 2px 12px rgba(255, 255, 255, 0.08);
+        }
+
+        h1 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: clamp(1.65rem, 4.5vw, 2.35rem);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            background: linear-gradient(135deg, #f0d78c 0%, #e8b86d 40%, #c9a227 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .genre {
+            color: #7dd3c0;
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .lead {
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: #b8cfc9;
+            margin-bottom: 28px;
+            text-align: left;
+        }
+
+        .lead p + p {
+            margin-top: 14px;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .pill {
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(232, 184, 109, 0.1);
+            border: 1px solid rgba(232, 184, 109, 0.22);
+            color: #e8d5a8;
+        }
+
+        .panel {
+            text-align: left;
+            padding: 26px 24px;
+            margin-bottom: 28px;
+            border-radius: 18px;
+            background: rgba(14, 52, 56, 0.45);
+            border: 1px solid rgba(125, 211, 192, 0.12);
+        }
+
+        .panel h2 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.15rem;
+            color: #e8b86d;
+            margin-bottom: 14px;
+            letter-spacing: 0.03em;
+        }
+
+        .panel ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .panel li {
+            position: relative;
+            padding: 10px 0 10px 36px;
+            color: #c5ddd7;
+            line-height: 1.55;
+            border-bottom: 1px solid rgba(125, 211, 192, 0.08);
+            font-size: 0.98rem;
+        }
+
+        .panel li:last-child {
+            border-bottom: none;
+        }
+
+        .panel li::before {
+            content: "\2726";
+            position: absolute;
+            left: 4px;
+            top: 10px;
+            color: #e8b86d;
+            font-size: 0.95rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .stat {
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: rgba(6, 24, 28, 0.65);
+            border: 1px solid rgba(232, 184, 109, 0.12);
+        }
+
+        .stat .k {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #5a9d8f;
+            font-weight: 700;
+        }
+
+        .stat .v {
+            margin-top: 4px;
+            font-weight: 600;
+            color: #eaf5f2;
+            font-size: 0.95rem;
+        }
+
+        .cta {
+            display: inline-block;
+            padding: 16px 40px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #0a1c18;
+            text-decoration: none;
+            background: linear-gradient(135deg, #e8b86d 0%, #d4a054 50%, #c9a227 100%);
+            box-shadow: 0 12px 36px rgba(232, 184, 109, 0.25);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 44px rgba(232, 184, 109, 0.35);
+            color: #0a1c18;
+        }
+
+        .footnote {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(125, 211, 192, 0.12);
+            font-size: 0.88rem;
+            color: #6a9990;
+        }
+
+        .footnote a {
+            color: #7dd3c0;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .footnote a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 520px) {
+            .wrap {
+                padding: 36px 22px 28px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="crest" aria-hidden="true">🔎</div>
+        <h1>Courageous David Hidden Object</h1>
+        <p class="genre">Hidden Object Adventure</p>
+
+        <div class="lead">
+            <p>Step into a beautifully crafted hidden object adventure where observation, focus, and speed decide every outcome. Search richly painted scenes, uncover cleverly concealed items, and race the clock as you help David continue his journey home.</p>
+            <p>This is more than a checklist of objects — it is a calm yet thrilling ride through artistic environments filled with mystery and discovery. Use hints when you need them, chase a perfect star rating, and unlock new levels as the story unfolds.</p>
+        </div>
+
+        <div class="pill-row">
+            <span class="pill">Timed levels</span>
+            <span class="pill">Hints &amp; stars</span>
+            <span class="pill">Level progression</span>
+            <span class="pill">Game Center</span>
+        </div>
+
+        <div class="panel">
+            <h2>What you will do</h2>
+            <ul>
+                <li>Study each illustrated scene and find every object on your list before time runs out.</li>
+                <li>Earn stars based on speed and accuracy — replay stages to chase a flawless run.</li>
+                <li>Spend hints wisely when an item refuses to reveal itself.</li>
+                <li>Advance through level-based progression and unlock new artwork as David moves closer to home.</li>
+            </ul>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="k">Category</div>
+                <div class="v">Puzzle</div>
+            </div>
+            <div class="stat">
+                <div class="k">Price</div>
+                <div class="v">Free</div>
+            </div>
+            <div class="stat">
+                <div class="k">Size</div>
+                <div class="v">133.9 MB</div>
+            </div>
+            <div class="stat">
+                <div class="k">Requires</div>
+                <div class="v">iOS / iPadOS 13 or later</div>
+            </div>
+            <div class="stat">
+                <div class="k">Age rating</div>
+                <div class="v">4+</div>
+            </div>
+            <div class="stat">
+                <div class="k">Language</div>
+                <div class="v">English</div>
+            </div>
+        </div>
+
+        <a href="https://apps.apple.com/us/app/courageous-david-hidden-object/id1040075260?uo=4" class="cta" target="_blank" rel="noopener noreferrer">
+            View on the App Store
+        </a>
+
+        <div class="footnote">
+            <p><a href="privacy.html">Privacy Policy</a></p>
+        </div>
+    </div>
+</body>
+
+</html>
